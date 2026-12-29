@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fórum de Discussões - Mentors</title>
+  <script src="../sessao.js"></script>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Mentors</div>
+    <nav>
+      <a href="../index.html">Início</a>
+      <a href="../index.html#quem-somos">Quem somos</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+      <a href="../mentores.html">Mentores</a>
+      <a href="../login.html">Logout</a>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <h1>Fórum de Discussões</h1>
+    <a href="../painel_aluno.html" class="botao-voltar">← Voltar ao Painel</a>
+    
+   <div id="mensagens"></div>
+
+    <form id="form-forum">
+      <label for="autor">Seu nome:</label>
+      <input type="text" id="autor" required>
+
+      <label for="conteudo">Mensagem:</label>
+      <textarea id="conteudo" rows="4" required></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+
+ <footer>
+    <p>&copy; 2025 Mentors - Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    const form = document.getElementById('form-forum');
+    const mensagensDiv = document.getElementById('mensagens');
+    const chave = 'forum_mensagens';
+
+    function carregarMensagens() {
+      const mensagens = JSON.parse(localStorage.getItem(chave) || '[]');
+      mensagensDiv.innerHTML = '';
+      mensagens.forEach(msg => {
+        const div = document.createElement('div');
+        div.className = 'mensagem';
+        div.innerHTML = '<strong>' + esc(msg.autor) + ':</strong><br>' + esc(msg.conteudo);
+        mensagensDiv.appendChild(div);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const novaMensagem = {
+        autor: document.getElementById('autor').value,
+        conteudo: document.getElementById('conteudo').value
+      };
+      const mensagens = JSON.parse(localStorage.getItem(chave) || '[]');
+      mensagens.push(novaMensagem);
+      localStorage.setItem(chave, JSON.stringify(mensagens));
+      form.reset();
+      carregarMensagens();
+    });
+
+    document.addEventListener('DOMContentLoaded', carregarMensagens);
+  </script>
+</body>
+</html>

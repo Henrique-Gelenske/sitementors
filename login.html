@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar - Mentors</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body class="acesso">
+  <header class="topbar">
+    <a class="logo" href="index.html">Mentors</a>
+    <nav><a href="#como-funciona">Como funciona</a><a href="#quem-somos">Quem somos</a><a href="mentores.html">Mentores</a><a href="login.html" class="entrar">Entrar</a></nav>
+  </header>
+  <main class="login-page">
+    <div class="login-box">
+      <h2 id="titulo">Entrar</h2>
+      <form id="loginForm">
+        <div id="campoNome" hidden><label for="nome">Nome</label><input id="nome" autocomplete="name"></div>
+        <label for="perfil">Sou</label>
+        <select id="perfil"><option value="aluno">Aluno</option><option value="mentor">Mentor</option></select>
+        <label for="email">E-mail</label>
+        <input type="email" id="email" required autocomplete="email">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" required minlength="6">
+        <p id="erro" role="alert"></p>
+        <button type="submit" class="orange" id="enviar">Entrar</button>
+      </form>
+      <p><a href="#cadastro" id="alternar">Criar uma conta</a></p>
+    </div>
+  </main>
+  <script src="login.js"></script>
+  <footer><p>&copy; 2026 Mentors - Todos os direitos reservados.</p></footer>
+</body>
+</html>
