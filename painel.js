@@ -13,7 +13,9 @@ function listar() {
   const minhas = Dados.sessoes()
     .filter(s => (mentor ? s.mentor : s.aluno) === eu.email)
     .sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora));
-  $('#sessoes').replaceChildren(...minhas.map(s => {
+  if (mentor) agenda(minhas);
+  const lista = mentor ? minhas.filter(s => s.status === 'Pendente') : minhas;
+  $('#sessoes').replaceChildren(...lista.map(s => {
     const li = el('li', '', 'cartao');
     li.append(
       el('strong', s.data.split('-').reverse().join('/') + ' às ' + s.hora),
@@ -25,7 +27,21 @@ function listar() {
       li.append(botao('Cancelar pedido', s.id, 'Cancelada', 'secundario'));
     return li;
   }));
-  if (!minhas.length) $('#sessoes').append(el('li', mentor ? 'Nenhum pedido ainda.' : 'Você ainda não pediu nenhuma sessão.'));
+  if (!lista.length) $('#sessoes').append(el('li', mentor ? 'Nenhum pedido para responder.' : 'Você ainda não pediu nenhuma sessão.'));
+}
+
+// Lateral do mentor: sessões confirmadas de hoje em diante
+function agenda(minhas) {
+  const hoje = new Date().toLocaleDateString('sv');
+  const proximas = minhas.filter(s => s.status === 'Confirmada' && s.data >= hoje);
+  $('#agenda').replaceChildren(...proximas.map(s => {
+    const li = el('li', '');
+    li.append(
+      el('strong', s.data.split('-').reverse().join('/') + ' às ' + s.hora),
+      el('p', s.nomeAluno + ': ' + s.assunto));
+    return li;
+  }));
+  if (!proximas.length) $('#agenda').append(el('li', 'Nenhuma sessão agendada.'));
 }
 
 const form = $('#pedido');

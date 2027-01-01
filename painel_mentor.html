@@ -7,12 +7,20 @@
   <script src="sessao.js"></script>
   <link rel="stylesheet" href="painel.css">
 </head>
-<body>
+<body class="mentor">
   <header><b>Mentors</b><a href="login.html">Sair</a></header>
   <main>
     <h1>Olá</h1>
-    <h2>Pedidos e sessões</h2>
-    <ul id="sessoes"></ul>
+    <div class="colunas">
+      <section>
+        <h2>Pedidos para responder</h2>
+        <ul id="sessoes"></ul>
+      </section>
+      <aside class="cartao">
+        <h2>Minha agenda</h2>
+        <ul id="agenda"></ul>
+      </aside>
+    </div>
     <nav class="atalhos"><a href="PAINEL DO MENTOR/gerenciar.html">Materiais</a><a href="PAINEL DO MENTOR/avisos_mentor.html">Avisos</a><a href="PAINEL DO MENTOR/progresso_mentor.html">Progresso</a><a href="PAINEL DO MENTOR/mensagens.html">Mensagens</a><a href="PAINEL DO MENTOR/avaliacoes.html">Avaliações</a><a href="PAINEL DO MENTOR/forum_mentor.html">Fórum</a></nav>
   </main>
   <script src="dados.js"></script>
