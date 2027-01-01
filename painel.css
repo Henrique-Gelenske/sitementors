@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f7fb; color: #10233f; }
+header { display: flex; justify-content: space-between; background: #003366; color: #fff; padding: 1rem 1.5rem; }
+header a { color: #fff; }
+main { max-width: 760px; margin: auto; padding: 1rem; }
+h1, h2 { color: #003366; }
+.cartao { background: #fff; border-radius: 14px; padding: 1.2rem; box-shadow: 0 2px 10px #00336618; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .8rem; }
+form h2, .largo { grid-column: 1 / -1; margin: 0; }
+label { font-weight: 600; }
+input, select { width: 100%; font: inherit; padding: .6rem; margin-top: .3rem; border: 1px solid #b8c5d9; border-radius: 8px; }
+button { font: inherit; font-weight: 700; background: #ff7f2a; color: #00264d; border: 2px solid #ff7f2a; border-radius: 8px; padding: .5rem 1rem; margin-right: .5rem; cursor: pointer; }
+button.secundario { background: #fff; border-color: #003366; }
+ul { list-style: none; padding: 0; display: grid; gap: .8rem; }
+.status { float: right; border-radius: 99px; padding: .2rem .7rem; background: #e6eefb; }
+.Pendente { background: #ffe8d6; }
+.Confirmada { background: #003366; color: #fff; }
+.atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .8rem; margin-top: 2rem; }
+.atalhos a { background: #fff; border-top: 4px solid #ff7f2a; border-radius: 10px; padding: 1rem; color: #003366; font-weight: 700; text-decoration: none; text-align: center; }

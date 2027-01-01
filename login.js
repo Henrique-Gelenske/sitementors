@@ -37,6 +37,6 @@ $('loginForm').addEventListener('submit', async e => {
   } else if (!u || u.senha !== senha) {
     return $('erro').textContent = 'E-mail, senha ou perfil incorretos. Confira ou crie uma conta.';
   }
-  sessionStorage.setItem('sessao', JSON.stringify({ nome: u.nome, perfil }));
+  sessionStorage.setItem('sessao', JSON.stringify({ nome: u.nome, email: u.email, perfil }));
   location.href = 'painel_' + perfil + '.html';
 });

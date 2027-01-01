@@ -5,69 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Painel do Aluno - Mentors</title>
   <script src="sessao.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .grid a.card {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-    .card button.orange {
-      margin-top: 0.5rem;
-    }
-  </style>
+  <link rel="stylesheet" href="painel.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="logo">Mentors</div>
-    <nav>
-      <a href="index.html">Início</a>
-      <a href="index.html#quem-somos">Quem somos</a>
-      <a href="index.html#como-funciona">Como funciona</a>
-      <a href="mentores.html">Mentores</a>
-      <a href="login.html">Logout</a>
-      
-
-    </nav>
-  </header>
-
-  <main class="dashboard">
-    <h1>Painel do Aluno</h1>
-    <div class="grid">
-      <a href="PAINEL DO ALUNO/calendario.html" class="card">
-        <h2>Calendário de Reuniões</h2>
-        <div class="calendar">📅</div>
-      </a>
-      <a href="PAINEL DO ALUNO/forum.html" class="card">
-        <h2>Fórum de Discussões</h2>
-        <p>Participe dos fóruns e tire dúvidas com colegas e mentores.</p>
-      </a>
-      <a href="PAINEL DO ALUNO/materiais.html" class="card">
-        <h2>Biblioteca de Materiais</h2>
-        <p>Acesse apostilas, videoaulas e materiais de estudo.</p>
-      </a>
-      <a href="PAINEL DO ALUNO/progresso.html" class="card">
-        <h2>Progresso do Aluno</h2>
-        <p>Acompanhe sua evolução nas matérias e mentorias.</p>
-      </a>
-      <a href="PAINEL DO ALUNO/agendar.html#formMentoria" class="card small">
-        <h2>Agendar Sessão</h2>
-        <p>🗓️</p>
-        <button class="orange">Nova mentoria</button>
-      </a>
-      <a href="PAINEL DO ALUNO/avisos.html" class="card small">
-        <h2>Avisos</h2>
-        <p>🔔</p>
-      </a>
-      <a href="PAINEL DO ALUNO/avaliar.html" class="card small">
-        <h2>Avaliar Sessão</h2>
-        <p>⭐</p>
-      </a>
-    </div>
+  <header><b>Mentors</b><a href="login.html">Sair</a></header>
+  <main>
+    <h1>Olá</h1>
+    <form class="cartao" id="pedido">
+      <h2>Agendar sessão</h2>
+      <label>Mentor <select name="mentor" required></select></label>
+      <label>Dia <input type="date" name="data" required></label>
+      <label>Horário <input type="time" name="hora" required></label>
+      <label class="largo">Assunto <input name="assunto" required maxlength="100" placeholder="Ex.: revisar o capítulo 2 do TCC"></label>
+      <button>Pedir sessão</button>
+      <p class="largo" id="aviso" role="status"></p>
+    </form>
+    <h2>Minhas sessões</h2>
+    <ul id="sessoes"></ul>
+    <nav class="atalhos"><a href="PAINEL DO ALUNO/materiais.html">Materiais</a><a href="PAINEL DO ALUNO/avisos.html">Avisos</a><a href="PAINEL DO ALUNO/progresso.html">Progresso</a><a href="PAINEL DO ALUNO/avaliar.html">Avaliar</a><a href="PAINEL DO ALUNO/forum.html">Fórum</a></nav>
   </main>
-
-  <footer>
-    <p>&copy; 2025 Mentors - Todos os direitos reservados.</p>
-  </footer>
+  <script src="dados.js"></script>
+  <script src="painel.js"></script>
 </body>
 </html>
