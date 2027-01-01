@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentors</title>
+  <script src="sessao.js"></script>
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <header><b>Mentors</b><a href="login.html">Sair</a></header>
+  <main>
+    <a id="voltar">← Voltar ao painel</a>
+    <h1></h1>
+    <form class="cartao" id="publicar" hidden>
+      <label class="largo">Título <input name="titulo" required maxlength="100"></label>
+      <label class="largo" id="campoTexto">Mensagem <input name="texto" maxlength="300"></label>
+      <label class="largo" id="campoLink">Link do material <input type="url" name="link" pattern="https?://.+" placeholder="https://drive.google.com/..."></label>
+      <button>Publicar</button>
+    </form>
+    <ul id="lista"></ul>
+  </main>
+  <script src="dados.js"></script>
+  <script src="mural.js"></script>
+</body>
+</html>
